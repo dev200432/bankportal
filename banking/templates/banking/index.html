@@ -1,0 +1,111 @@
+{% extends 'banking/base.html' %}
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="hero-left">
+        <p style="color:#008000; font-weight:700; margin-bottom:5px;">THE BANKER TO EVERY INDIAN</p>
+        <h1>PROBITY FOR<br>PROSPERITY</h1>
+        <p>Zero Balance Digital Savings Account, Instant IMPS/NEFT Transfers & 24x7 Net Banking.</p>
+        <a href="{% url 'register' %}" class="cta-btn">Open Digital Account</a>
+        <a href="{% url 'login' %}" class="cta-btn-outline">Net Banking Login</a>
+    </div>
+
+    <div class="pillars-grid">
+        <div class="pillar-card">
+            <i class="fa-solid fa-handshake fa-2x" style="color:#280071;"></i><br>
+            <span>Trust</span>
+        </div>
+        <div class="pillar-card">
+            <i class="fa-solid fa-users fa-2x" style="color:#280071;"></i><br>
+            <span>Integrity</span>
+        </div>
+        <div class="pillar-card">
+            <i class="fa-solid fa-scale-balanced fa-2x" style="color:#280071;"></i><br>
+            <span>Honesty</span>
+        </div>
+        <div class="pillar-card">
+            <i class="fa-solid fa-magnifying-glass fa-2x" style="color:#280071;"></i><br>
+            <span>Transparency</span>
+        </div>
+    </div>
+</section>
+
+<!-- 3 Column Section -->
+<section class="three-col-section">
+    <!-- Column 1: Offers -->
+    <div class="section-box">
+        <div class="yellow-header">TRENDING OFFERS @ DEV BANK</div>
+        <div class="box-content">
+            <div style="background:#280071; color:#fff; padding:25px; border-radius:6px; margin-bottom:15px;">
+                <h4>LET EVERY PURCHASE REWARD YOU</h4>
+                <p style="font-size:13px; margin-top:8px;">Activate Dev Bank Debit Card & earn 2X Reward Points on UPI & POS spends.</p>
+            </div>
+            <a href="{% url 'register' %}" style="color:#280071; font-weight:600;">Apply for Card Now →</a>
+        </div>
+    </div>
+
+    <!-- Column 2: Training / Academy -->
+    <div class="section-box">
+        <div class="yellow-header">STRATEGIC TRAINING UNIT</div>
+        <div class="box-content">
+            <div class="academy-banner">
+                <strong>DEV BANK</strong>
+                <p style="font-size:13px; letter-spacing:1px;">EXECUTIVE EDUCATION</p>
+                <h3>ONLINE COURSES</h3>
+                <span style="background:#fff; color:#280071; padding:5px 15px; border-radius:20px; font-size:12px; font-weight:700;">Organisations & Individual</span>
+            </div>
+            <p style="margin-top:15px; font-size:13px;">
+                <a href="{% url 'service_detail' 'financial-literacy-programs' %}" style="color:#280071;">Show All Financial Literacy Programs</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Column 3: Announcements -->
+    <div class="section-box">
+        <div class="yellow-header">ANNOUNCEMENTS</div>
+        <ul class="announcement-list">
+            {% for item in announcements %}
+                <li><i class="fa-regular fa-circle-check"></i> {{ item.title }}</li>
+            {% empty %}
+                <li><i class="fa-regular fa-circle-check"></i> Summary of FX Services & Retail Remittance</li>
+                <li><i class="fa-regular fa-circle-check"></i> Digital Life Certificate Campaign launched for Senior Citizens</li>
+                <li><i class="fa-regular fa-circle-check"></i> Instant UPI & IMPS fund transfer now active 24x7 with zero charges</li>
+                <li><i class="fa-regular fa-circle-check"></i> Update your PAN and Aadhaar online via Net Banking</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<!-- Other Services -->
+<section class="other-services">
+    <div class="yellow-title">OTHER SERVICES</div>
+    <div class="services-grid">
+        <a href="{% url 'service_detail' 'rbi-kehta-hai' %}" class="service-card">
+            <i class="fa-solid fa-landmark"></i>
+            RBI KEHTA HAI
+        </a>
+        <a href="{% url 'dashboard' %}" class="service-card">
+            <i class="fa-solid fa-id-card"></i>
+            LINKING OF PAN & AADHAAR
+        </a>
+        <a href="{% url 'dashboard' %}" class="service-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            TO BLOCK DEBIT CARD
+        </a>
+        <a href="{% url 'service_detail' 'rbi-sachet' %}" class="service-card">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            RBI SACHET
+        </a>
+        <a href="{% url 'service_detail' 'donations-portal' %}" class="service-card">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            DONATIONS PORTAL
+        </a>
+        <a href="{% url 'service_detail' 'dev-startup-hub' %}" class="service-card">
+            <i class="fa-solid fa-rocket"></i>
+            DEV STARTUP HUB
+        </a>
+    </div>
+</section>
+
+{% endblock %}

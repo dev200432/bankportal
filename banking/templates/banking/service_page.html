@@ -1,0 +1,26 @@
+{% extends 'banking/base.html' %}
+{% block content %}
+<div style="max-width: 850px; margin: 40px auto; padding: 0 20px;">
+    <div class="dash-card" style="border-top: 5px solid #280071; padding: 30px;">
+        <p style="font-size: 12px; font-weight: 700; color: #0086b3; text-transform: uppercase; margin-bottom: 6px;">
+            {{ service.category }}
+        </p>
+        <h1 style="color: #280071; font-size: 28px; margin-bottom: 14px;">{{ service.title }}</h1>
+        <p style="font-size: 15px; color: #333; line-height: 1.6; margin-bottom: 20px;">
+            {{ service.summary }}
+        </p>
+
+        <h3 style="color: #280071; font-size: 17px; margin-bottom: 10px;">Key Highlights</h3>
+        <ul style="margin-left: 20px; margin-bottom: 25px; line-height: 1.8; color: #222;">
+            {% for point in service.highlights %}
+                <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="{% url service.cta_url %}" class="cta-btn">{{ service.cta_label }}</a>
+            <a href="{% url 'home' %}" class="cta-btn-outline">← Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'banking/base.html' %}
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Left Column: Account Summary & Fund Transfer -->
+    <div>
+        <div class="dash-card" style="border-top: 4px solid #280071; margin-bottom: 20px;">
+            <h3 style="color:#280071;">Welcome, {{ user.first_name }}</h3>
+            <p style="font-size:13px; color:#666; margin-bottom:15px;">Account Type: {{ account.get_account_type_display }}</p>
+            
+            <div style="background:#f4f7fa; padding:15px; border-radius:6px; margin-bottom:15px;">
+                <p style="font-size:13px;">Available Balance</p>
+                <h1 style="color:#138808; font-size:32px;">₹ {{ account.balance }}</h1>
+            </div>
+
+            <p style="font-size:14px;"><strong>Account No:</strong> {{ account.account_number }}</p>
+            <p style="font-size:14px;"><strong>IFSC Code:</strong> {{ account.ifsc_code }}</p>
+            <p style="font-size:14px;"><strong>PAN:</strong> {{ account.pan_number|default:"Not Linked" }}</p>
+            <p style="font-size:14px; margin-top:8px;">
+                <strong>Debit Card Status:</strong> 
+                {% if account.is_card_blocked %}
+                    <span style="color:red; font-weight:bold;">BLOCKED</span>
+                {% else %}
+                    <span style="color:green; font-weight:bold;">ACTIVE</span>
+                {% endif %}
+            </p>
+            <a href="{% url 'toggle_card' %}" style="display:inline-block; margin-top:10px; font-size:13px; color:#280071; font-weight:bold;">
+                [Click to {% if account.is_card_blocked %}Unblock{% else %}Block{% endif %} Debit Card]
+            </a>
+        </div>
+
+        <!-- Quick IMPS/NEFT Transfer Form -->
+        <div class="dash-card" style="border-top: 4px solid #00A9E0;">
+            <h3 style="color:#280071; margin-bottom:12px;">Quick Fund Transfer (IMPS/NEFT)</h3>
+            <form method="POST" action="{% url 'transfer_money' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Beneficiary Account Number</label>
+                    <input type="text" name="receiver_account" required placeholder="e.g. 30912345678">
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" step="0.01" name="amount" required placeholder="Enter amount">
+                </div>
+                <div class="form-group">
+                    <label>Remarks</label>
+                    <input type="text" name="remarks" placeholder="Rent, Fees, Gift...">
+                </div>
+                <button type="submit" class="btn-submit">Transfer Money</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Right Column: Mini Statement -->
+    <div class="dash-card" style="border-top: 4px solid #F2C800;">
+        <h3 style="color:#280071;">Recent Transactions (Mini Statement)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for txn in transactions %}
+                <tr>
+                    <td>{{ txn.timestamp|date:"d M Y, h:i A" }}</td>
+                    <td>{{ txn.description }}</td>
+                    <td>
+                        {% if txn.txn_type == 'CREDIT' %}
+                            <span style="color:green; font-weight:bold;">CR</span>
+                        {% else %}
+                            <span style="color:red; font-weight:bold;">DR</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-weight:bold;">₹{{ txn.amount }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align:center;">Koi transaction record nahi mila.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

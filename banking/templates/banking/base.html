@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Bank - Personal Banking, Loans, Cards & Net Banking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'banking/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Top Indigo Bar -->
+    <div class="top-utility-bar">
+        <div>
+            <a href="#main-content">Skip to Main Content</a> |
+            <a href="{% url 'service_detail' 'about-us' %}">About Us</a> |
+            <a href="{% url 'service_detail' 'investor-relations' %}">Investor Relations</a> |
+            <a href="{% url 'service_detail' 'grahak-setu' %}">Grahak Setu</a> |
+            <a href="{% url 'service_detail' 'feedback' %}">Feedback</a>
+        </div>
+        <div>
+            <a href="{% url 'service_detail' 'grahak-setu' %}">Customer Care: 1800-11-2211</a> |
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="net-banking-btn">Dashboard ({{ user.username }})</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="net-banking-btn">Net Banking Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Main Logo & Category Header -->
+    <header class="main-header">
+        <a href="{% url 'home' %}" class="brand-logo">
+            <div class="logo-circle"></div>
+            <span class="brand-text">DEV BANK</span>
+        </a>
+
+        <div class="category-links">
+            <a href="{% url 'home' %}" class="active">PERSONAL</a>
+            <a href="{% url 'service_detail' 'nri-banking' %}">NRI</a>
+            <a href="{% url 'service_detail' 'business-banking' %}">BUSINESS</a>
+            <a href="{% url 'service_detail' 'agri-rural' %}">AGRICULTURAL & RURAL</a>
+            <a href="{% url 'service_detail' 'international-banking' %}">INTERNATIONAL BANKING</a>
+            <a href="{% url 'service_detail' 'dev-green' %}" style="color:#008000;">DEV GREEN</a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search services, loans...">
+        </div>
+    </header>
+
+    <!-- Cyan Sub-Navigation -->
+    <nav class="cyan-navbar">
+        <a href="{% url 'register' %}"><i class="fa-solid fa-building-columns"></i> Accounts</a>
+        <a href="{% url 'service_detail' 'investments-deposits' %}"><i class="fa-solid fa-sack-dollar"></i> Investments & Deposits</a>
+        <a href="#" id="emiCalcBtn"><i class="fa-solid fa-hand-holding-dollar"></i> Loans & EMI Calc</a>
+        <a href="{% url 'dashboard' %}"><i class="fa-regular fa-credit-card"></i> Cards</a>
+        <a href="{% url 'service_detail' 'dev-rewardz' %}"><i class="fa-solid fa-gift"></i> Dev Rewardz</a>
+        <a href="{% url 'login' %}"><i class="fa-solid fa-mobile-screen-button"></i> Digital Banking</a>
+        <a href="{% url 'service_detail' 'info-services' %}"><i class="fa-solid fa-circle-info"></i> Information & Services</a>
+    </nav>
+
+    <!-- Floating Quick Links -->
+    <div class="floating-sidebar">
+        <a href="#" id="interestRateBtn" class="float-item">
+            <i class="fa-solid fa-percent" style="font-size:16px;"></i><br>Interest<br>Rates
+        </a>
+        <a href="{% url 'dashboard' %}" class="float-item">
+            <i class="fa-solid fa-link" style="font-size:16px;"></i><br>Quick<br>Transfer
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Mega Footer -->
+    <footer class="mega-footer">
+        <div class="footer-top-links">
+            <a href="{% url 'service_detail' 'about-us' %}">About Us</a> |
+            <a href="{% url 'service_detail' 'investor-relations' %}">Subsidiaries</a> |
+            <a href="{% url 'service_detail' 'investor-relations' %}">Corporate Governance</a> |
+            <a href="{% url 'service_detail' 'investor-relations' %}">Investor Relations</a> |
+            <a href="{% url 'service_detail' 'grahak-setu' %}">Contact Us</a> |
+            <a href="{% url 'service_detail' 'about-us' %}">Careers</a> |
+            <a href="{% url 'service_detail' 'info-services' %}">Disclaimer</a>
+        </div>
+
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>Home</h4>
+                <ul>
+                    <li><a href="{% url 'service_detail' 'international-banking' %}">Forex Card Rates</a></li>
+                    <li><a href="{% url 'service_detail' 'info-services' %}">Interest Rates</a></li>
+                    <li><a href="{% url 'service_detail' 'investments-deposits' %}">Gold Rates</a></li>
+                    <li><a href="{% url 'service_detail' 'info-services' %}">Download Forms</a></li>
+                    <li><a href="{% url 'service_detail' 'info-services' %}">Bank Calendar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>NRI</h4>
+                <ul>
+                    <li><a href="{% url 'service_detail' 'nri-banking' %}">Accounts</a></li>
+                    <li><a href="{% url 'service_detail' 'nri-banking' %}">Investments</a></li>
+                    <li><a href="{% url 'service_detail' 'nri-banking' %}">Loans</a></li>
+                    <li><a href="{% url 'service_detail' 'nri-banking' %}">Remittances</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Personal</h4>
+                <ul>
+                    <li><a href="{% url 'register' %}">Savings Account</a></li>
+                    <li><a href="{% url 'service_detail' 'info-services' %}">Loans</a></li>
+                    <li><a href="{% url 'service_detail' 'investments-deposits' %}">Investments & Deposits</a></li>
+                    <li><a href="{% url 'dashboard' %}">Cards</a></li>
+                    <li><a href="{% url 'service_detail' 'info-services' %}">Update KYC</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>International Banking</h4>
+                <ul>
+                    <li><a href="{% url 'service_detail' 'international-banking' %}">Banking</a></li>
+                    <li><a href="{% url 'service_detail' 'international-banking' %}">Credit Finance</a></li>
+                    <li><a href="{% url 'service_detail' 'international-banking' %}">Summary of FX Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Business & Wealth</h4>
+                <ul>
+                    <li><a href="{% url 'service_detail' 'business-banking' %}">Current Account</a></li>
+                    <li><a href="{% url 'service_detail' 'business-banking' %}">SME - Deposits</a></li>
+                    <li><a href="{% url 'service_detail' 'business-banking' %}">SME - Loans</a></li>
+                    <li><a href="{% url 'service_detail' 'investments-deposits' %}">Dev Wealth Products</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="security-notice">
+            <p><strong>IMPORTANT:</strong> Dev Bank never asks for your user id / password / pin no. through phone call / SMSes / e-mails. Any such phone call / SMSes / e-mails asking you to reveal credential or One Time Password through SMS could be attempt to withdraw money from your account. NEVER share these details to anyone.</p>
+            <p style="margin-top:10px;">© Copyright Dev Bank of India | Built with Django & MySQL</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'banking/js/script.js' %}"></script>
+</body>
+</html>

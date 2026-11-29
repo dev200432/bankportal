@@ -80,16 +80,34 @@ WSGI_APPLICATION = 'dev_bank.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': dj_database_url.config(
-        default=os.environ.get(
-            'DATABASE_URL',
-            'mysql://root:Bhavu@190107@localhost:3306/dev_bank_db'
-        ),
-        conn_max_age=600
-    )
-}
+import sqlite3
 
+if os.environ.get('DATABASE_URL'):
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=os.environ.get('DATABASE_URL'),
+            conn_max_age=600
+        )
+    }
+elif os.environ.get('RENDER') == 'true':
+    # Render demo mode: ephemeral SQLite so demo opens without local MySQL socket error
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': '/tmp/dev_bank_demo.sqlite3',
+        }
+    }
+else:
+    # Local development MySQL database
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=os.environ.get(
+                'DATABASE_URL',
+                'mysql://root:your_mysql_password@localhost:3306/dev_bank_db'
+            ),
+            conn_max_age=600
+        )
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

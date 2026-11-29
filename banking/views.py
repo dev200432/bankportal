@@ -6,9 +6,13 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction as db_transaction
 from .models import BankAccount, Transaction, Announcement
+from django.db.utils import OperationalError, ProgrammingError
 
 def home(request):
-    announcements = Announcement.objects.filter(is_active=True).order_by('-created_at')[:5]
+    try:
+        announcements = list(Announcement.objects.filter(is_active=True).order_by('-created_at')[:5])
+    except (OperationalError, ProgrammingError):
+        announcements = []
     return render(request, 'banking/index.html', {'announcements': announcements})
 
 def register_view(request):

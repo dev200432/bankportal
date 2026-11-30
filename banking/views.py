@@ -137,7 +137,7 @@ SERVICES_INFO = {
         'highlights': [
             '24x7 Net Banking & Instant Fund Transfers',
             'Zero-balance digital account onboarding workflow',
-            'Transparent interest rates and customer support desk (1800-11-2211)',
+            'Transparent interest rates and customer support desk (0000000000)',
         ],
         'cta_label': 'Open Account',
         'cta_url': 'register',
@@ -159,7 +159,7 @@ SERVICES_INFO = {
         'category': 'Customer Support',
         'summary': 'Direct assistance for account queries, card controls, KYC updates, and complaint tracking.',
         'highlights': [
-            'Toll-Free Helpline: 1800-11-2211',
+            'Toll-Free Helpline: 0000000000',
             'Instant Debit Card Block / Unblock inside Dashboard',
             'Dedicated support for digital banking & transaction queries',
         ],
@@ -288,7 +288,7 @@ def service_detail(request, slug):
             'highlights': [
                 'Available 24x7 through Dev Bank digital channels',
                 'Managed securely with your Dev Bank Net Banking profile',
-                'For further help, call Customer Care at 1800-11-2211',
+                'For further help, call Customer Care at 0000000000',
             ],
             'cta_label': 'Go to Dashboard',
             'cta_url': 'dashboard',
